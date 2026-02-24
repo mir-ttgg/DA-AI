@@ -1,16 +1,17 @@
-from handlers import start, admin, curator
 import asyncio
 import sys
 from datetime import datetime
 from os import getenv
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
 from loguru import logger
-from zoneinfo import ZoneInfo
 
 load_dotenv()
+
+from handlers import admin, curator, start
 
 
 def setup_logging():
@@ -66,7 +67,7 @@ dp.include_routers(start.router, admin.router, curator.router)
 
 
 async def main() -> None:
-    setup_logging()
+    logger = setup_logging()
     logger.info('Запуск Telegram бота...')
 
     bot = Bot(token=TOKEN)
